@@ -15,7 +15,7 @@ def get_collection(name:str)->AsyncIOMotorCollection:
 # Startup event to initialize the MongoClient when the application starts
 async def connect_to_mongo():
     global client
-    MONGODB_URI = os.environ.get("MONGODB_URI","mongodb://localhost:27017,localhost:27018,localhost:27019/?replicaSet=rs0")
+    MONGODB_URI = os.environ.get("MONGODB_URI", "mongodb://localhost:27017")
     client = AsyncIOMotorClient(MONGODB_URI)
 
 # Shutdown event to close the MongoClient when the application shuts down
